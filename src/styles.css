@@ -1,0 +1,236 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-emerald: var(--emerald);
+  --color-forest: var(--forest);
+  --color-deep: var(--deep);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-champagne: var(--champagne);
+  --color-parchment: var(--parchment);
+  --color-ivory: var(--ivory);
+  --color-charcoal: var(--charcoal);
+  --font-display: "Cinzel", "Times New Roman", serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  /* The Maharaja palette */
+  --emerald: oklch(0.266 0.035 177); /* #102B25 */
+  --forest: oklch(0.33 0.046 170.9); /* #193D32 */
+  --deep: oklch(0.228 0.029 180.1); /* #0B211D */
+  --gold: oklch(0.727 0.098 82.7); /* #C5A15B */
+  --gold-deep: oklch(0.52 0.085 80); /* darker antique gold for text on light grounds */
+  --champagne: oklch(0.876 0.062 89.8); /* #E6D5A8 */
+  --parchment: oklch(0.936 0.026 84.6); /* #F2E9D7 */
+  --ivory: oklch(0.974 0.014 88.7); /* #FAF6EC */
+  --charcoal: oklch(0.267 0.012 78.1); /* #29251F */
+
+  --radius: 0.25rem;
+  --background: var(--ivory);
+  --foreground: var(--charcoal);
+  --card: var(--ivory);
+  --card-foreground: var(--charcoal);
+  --popover: var(--ivory);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--emerald);
+  --primary-foreground: var(--champagne);
+  --secondary: var(--parchment);
+  --secondary-foreground: var(--emerald);
+  --muted: var(--parchment);
+  --muted-foreground: oklch(0.45 0.02 80);
+  --accent: var(--gold);
+  --accent-foreground: var(--deep);
+  --destructive: oklch(0.5 0.17 27);
+  --destructive-foreground: var(--ivory);
+  --border: oklch(0.727 0.098 82.7 / 35%);
+  --input: oklch(0.727 0.098 82.7 / 55%);
+  --ring: var(--gold);
+  --chart-1: var(--gold);
+  --chart-2: var(--forest);
+  --chart-3: var(--emerald);
+  --chart-4: var(--champagne);
+  --chart-5: var(--charcoal);
+  --sidebar: var(--parchment);
+  --sidebar-foreground: var(--charcoal);
+  --sidebar-primary: var(--emerald);
+  --sidebar-primary-foreground: var(--champagne);
+  --sidebar-accent: var(--ivory);
+  --sidebar-accent-foreground: var(--emerald);
+  --sidebar-border: oklch(0.727 0.098 82.7 / 35%);
+  --sidebar-ring: var(--gold);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ---------- The Maharaja: ornamental utilities ---------- */
+
+@keyframes gold-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Gentle moving sheen across gold lettering. */
+@utility text-gold-shimmer {
+  background-image: linear-gradient(
+    100deg,
+    var(--gold) 0%,
+    var(--gold) 38%,
+    var(--champagne) 50%,
+    var(--gold) 62%,
+    var(--gold) 100%
+  );
+  background-size: 200% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: gold-shimmer 7s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background-position: 50% 0;
+  }
+}
+
+/* Jaali lattice, drawn in antique gold. Use on an absolutely placed layer with low opacity. */
+@utility bg-jaali {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23C5A15B' stroke-width='1'%3E%3Cpath d='M28 0 56 28 28 56 0 28Z'/%3E%3Cpath d='M28 12 44 28 28 44 12 28Z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Ccircle cx='0' cy='0' r='9'/%3E%3Ccircle cx='56' cy='0' r='9'/%3E%3Ccircle cx='0' cy='56' r='9'/%3E%3Ccircle cx='56' cy='56' r='9'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+
+/* Aged parchment: soft warm blooms plus fine paper grain. */
+@utility bg-parchment-texture {
+  background-color: var(--parchment);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 15% 10%, color-mix(in oklab, var(--champagne) 55%, transparent), transparent 55%),
+    radial-gradient(ellipse at 90% 95%, color-mix(in oklab, var(--champagne) 50%, transparent), transparent 50%);
+}
+
+/* Dark radial pool behind lettering that sits on the palace doors. */
+@utility entrance-scrim {
+  background-image: radial-gradient(
+    ellipse 62% 44% at center,
+    color-mix(in oklab, var(--deep) 90%, transparent) 0%,
+    color-mix(in oklab, var(--deep) 72%, transparent) 50%,
+    transparent 100%
+  );
+}
+
+/* Warm lamp light that spills through the doors as they open. */
+@utility entrance-glow {
+  background-image: radial-gradient(
+    ellipse 60% 70% at center,
+    color-mix(in oklab, var(--champagne) 85%, transparent) 0%,
+    color-mix(in oklab, var(--gold) 45%, transparent) 40%,
+    transparent 80%
+  );
+}
+
+/* Clips an element to the Mughal arch defined once by <ArchDefs />. */
+@utility clip-arch {
+  clip-path: url(#maharaja-arch);
+}
+
+/* Soft fade on all four sides, for line art that should melt into its ground. */
+@utility mask-fade-edges {
+  mask-image:
+    linear-gradient(to right, transparent, black 12%, black 88%, transparent),
+    linear-gradient(to bottom, transparent, black 18%, black 85%, transparent);
+  mask-composite: intersect;
+}
